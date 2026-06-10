@@ -1,0 +1,57 @@
+$brand-primary: #fafafa;
+$radius-base: 8px;
+$shadow-card: 0 2px 6px rgba(0, 0, 0, 0.1);
+$shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.15);
+
+@mixin tema($bg, $testo, $card-bg, $bordo, $muted) {
+  background-color: $bg;
+  color: $testo;
+
+  .card {
+    background-color: $card-bg;
+    border-color: $bordo;
+  }
+
+  .card-text {
+    color: $muted;
+  }
+
+  .card-footer {
+    background-color: $card-bg;
+  }
+
+  aside .bg-light {
+    background-color: $card-bg !important;
+    border-color: $bordo;
+    color: $testo;
+  }
+}
+
+body {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+
+  @include tema(#fafafa, #1a1a1a, #ffffff, #e0e0e0, #6c757d);
+
+  .card {
+    border-radius: $radius-base;
+    box-shadow: $shadow-card;
+    transition:
+      box-shadow 300ms ease,
+      transform 300ms ease;
+
+    &:hover {
+      box-shadow: $shadow-card-hover;
+      transform: translateY(-3px);
+    }
+  }
+
+  .card-title {
+    font-weight: bold;
+  }
+}
+
+body.dark {
+  @include tema(#1a1a1a, #f0f0f0, #2c2c2c, #444444, #adb5bd);
+}
